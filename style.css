@@ -193,13 +193,7 @@ body {
     display: inline-block;
 }
 
-/* .role-wrapper {
-    position: relative;
-    display: inline-block;
-    height: 28px;
-    overflow: hidden;
-    min-width: 220px;
-} */
+
 
 .role-wrapper {
     display: inline-flex;
@@ -230,23 +224,6 @@ body {
     opacity: 0;
 }
 
-/* .btn-primary{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:.75rem;
-
-    padding:18px 34px;
-
-    border-radius:999px;
-
-    background:linear-gradient(135deg,#6E62FF,#5A54F8);
-
-    color:#fff;
-    font-weight:600;
-
-    transition:.3s;
-} */
 
 /* Magnetic buttons handled via JS */
 .btn-primary {
@@ -287,24 +264,6 @@ body {
     box-shadow: 0 15px 35px rgba(95, 86, 255, .35);
 }
 
-/* .btn-outline{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:.75rem;
-
-    padding:18px 34px;
-
-    border-radius:999px;
-
-    border:1px solid rgba(255,255,255,.15);
-
-    color:#fff;
-
-    background:transparent;
-
-    transition:.3s;
-} */
 
 .btn-outline {
     display: inline-flex;
@@ -479,5 +438,6 @@ body {
     z-index: 9998;
     transform: translate(-50%, -50%);
     transition: width 0.25s ease, height 0.25s ease,
-        border-color 0.25s ease;
+    border-color 0.25s ease;
 }
+
