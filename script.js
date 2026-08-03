@@ -255,3 +255,69 @@ document.querySelectorAll("a, button").forEach((el) => {
         ring.style.borderColor = "rgba(255,255,255,0.45)";
     });
 });
+
+
+// Contact form submission
+
+const contactForm = document.getElementById("contactForm");
+const sendBtn = document.getElementById("sendBtn");
+
+contactForm.addEventListener("submit", async (e) => {
+
+    e.preventDefault();
+
+    sendBtn.disabled = true;
+    sendBtn.innerHTML = "Sending...";
+
+    const formData = {
+
+        name: document.getElementById("name").value,
+
+        email: document.getElementById("email").value,
+
+        subject: document.getElementById("subject").value,
+
+        message: document.getElementById("message").value
+
+    };
+
+    try {
+
+        const response = await fetch("/api/contact", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(formData)
+
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+
+            alert("Message sent successfully!");
+
+            contactForm.reset();
+
+        } else {
+
+            alert(data.message);
+
+        }
+
+    } catch (err) {
+
+        alert("Something went wrong.");
+
+        console.error(err);
+
+    }
+
+    sendBtn.disabled = false;
+    sendBtn.innerHTML = "Send Message";
+
+});
