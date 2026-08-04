@@ -23,6 +23,20 @@ body {
     overflow-x: hidden;
 }
 
+/* Prevent any element (icons, wide pre blocks, etc.) from forcing horizontal scroll */
+html,
+body {
+    max-width: 100%;
+}
+
+img,
+svg,
+canvas,
+video {
+    max-width: 100%;
+    height: auto;
+}
+
 ::selection {
     background: var(--accent);
     color: #fff;
@@ -116,7 +130,13 @@ body {
 }
 
 .section-pad {
-    padding: 6.5rem 1.5rem;
+    padding: 4.5rem 1.25rem;
+}
+
+@media(min-width:481px) {
+    .section-pad {
+        padding: 5.5rem 1.5rem;
+    }
 }
 
 @media(min-width:768px) {
@@ -438,6 +458,250 @@ body {
     z-index: 9998;
     transform: translate(-50%, -50%);
     transition: width 0.25s ease, height 0.25s ease,
-    border-color 0.25s ease;
+        border-color 0.25s ease;
 }
 
+
+/* =========================================================
+   RESPONSIVE ADDITIONS
+   Everything below is additive: it does not change colors,
+   animation timing, fonts, or layout logic on desktop
+   (≥1024px), it only adapts layout/spacing/type for smaller
+   viewports and adds the mobile navigation behavior.
+   ========================================================= */
+
+/* ---------- Hamburger icon (built with 3 spans, no new icon font) ---------- */
+.hamburger {
+    position: relative;
+    width: 18px;
+    height: 12px;
+    display: inline-block;
+}
+
+.hamburger-line {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: transform .3s ease, opacity .3s ease, top .3s ease;
+}
+
+.hamburger-line.line-1 {
+    top: 0;
+}
+
+.hamburger-line.line-2 {
+    top: 5px;
+}
+
+.hamburger-line.line-3 {
+    top: 10px;
+}
+
+#nav-toggle.is-active .hamburger-line.line-1 {
+    top: 5px;
+    transform: rotate(45deg);
+}
+
+#nav-toggle.is-active .hamburger-line.line-2 {
+    opacity: 0;
+}
+
+#nav-toggle.is-active .hamburger-line.line-3 {
+    top: 5px;
+    transform: rotate(-45deg);
+}
+
+/* ---------- Mobile nav panel ---------- */
+.mobile-nav {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: max-height .35s ease, opacity .3s ease, transform .3s ease, margin-top .35s ease;
+    margin-top: 0;
+}
+
+.mobile-nav.is-open {
+    max-height: 480px;
+    opacity: 1;
+    transform: translateY(0);
+    margin-top: 0.75rem;
+}
+
+.mobile-nav-inner {
+    display: flex;
+    flex-direction: column;
+    padding: 0.75rem;
+    gap: 0.25rem;
+}
+
+.mobile-nav-link {
+    display: block;
+    padding: 0.85rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--subtext);
+    border-radius: 0.75rem;
+    transition: background .2s ease, color .2s ease;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link:active {
+    color: var(--text);
+    background: rgba(148, 163, 184, 0.08);
+}
+
+.mobile-nav-cta {
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid #273244;
+    background: #0B1220;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Prevent background scroll bleed when the mobile menu is open */
+body.nav-open {
+    overflow: hidden;
+}
+
+/* ---------- Hero visual: stacks under copy on small/medium screens ---------- */
+.hero-visual {
+    height: auto;
+}
+
+@media (min-width: 1024px) {
+    .hero-visual {
+        height: 440px;
+    }
+}
+
+@media (max-width: 1023px) {
+    .hero-visual {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+        padding-top: 1rem;
+        margin: 0 auto;
+    }
+
+    /* Neutralize any absolute/offset positioning so cards sit in normal
+       document flow with only the flex `gap` between them (no dead space) */
+    .hero-visual-code,
+    .hero-visual-build,
+    .hero-visual-latency {
+        position: static !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        margin: 0 !important;
+    }
+
+    /* Build + Latency sit side by side as two even chips under the code card */
+    .hero-visual-meta {
+        display: flex;
+    }
+}
+
+/* ---------- Breakpoint: small mobile (≤480px) ---------- */
+@media (max-width: 480px) {
+
+    /* Tighter section rhythm and gutters on very small phones */
+    .section-pad {
+        padding: 3.5rem 1rem;
+    }
+
+    h1,
+    h2,
+    h3 {
+        word-break: break-word;
+    }
+
+    /* Hero heading/type scale down further to avoid crowding */
+    .role-wrapper {
+        min-width: 150px;
+    }
+
+    #role {
+        font-size: 1.1rem;
+    }
+
+    /* Buttons go full-width and stack cleanly on very small screens */
+    .btn-primary,
+    .btn-outline {
+        width: 100%;
+        padding: 13px 20px;
+    }
+
+    /* Code preview block: allow horizontal scroll for long lines instead
+       of shrinking text illegibly or breaking the layout */
+    pre {
+        max-width: 100%;
+    }
+
+    /* Contact info rows: let email truncate instead of overflowing */
+    .glass.rounded-xl {
+        min-width: 0;
+    }
+}
+
+/* ---------- Breakpoint: large mobile (481px–767px) ---------- */
+@media (min-width: 481px) and (max-width: 767px) {
+    .btn-primary,
+    .btn-outline {
+        width: auto;
+    }
+}
+
+/* ---------- Breakpoint: tablets (768px–1023px) ---------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+
+    /* Two-column grids that are lg: in Tailwind collapse to one column in
+       this range already via Tailwind's own breakpoints; this section
+       covers the custom, non-Tailwind spacing tweaks needed at tablet width */
+    .section-pad {
+        padding: 6.5rem 2rem;
+    }
+}
+
+/* ---------- Breakpoint: small laptops (1024px–1365px) ---------- */
+@media (min-width: 1024px) and (max-width: 1365px) {
+    #cursor-glow {
+        width: 340px;
+        height: 340px;
+    }
+}
+
+/* ---------- Breakpoint: large desktop / ultra-wide (≥1920px) ---------- */
+@media (min-width: 1920px) {
+
+    /* Keep content from feeling lost on very wide monitors while
+       preserving the existing max-w-6xl / max-w-7xl content rhythm */
+    .section-pad {
+        padding: 9rem 2rem;
+    }
+}
+
+/* ---------- Universal overflow guards ---------- */
+.marquee-wrap,
+.section-pad,
+header,
+footer {
+    max-width: 100vw;
+}
+
+table {
+    max-width: 100%;
+    display: block;
+    overflow-x: auto;
+}

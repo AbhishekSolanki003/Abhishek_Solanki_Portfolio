@@ -56,8 +56,8 @@
 
     <!-- ================= NAV ================= -->
     <header id="top" class="fixed top-0 inset-x-0 z-40">
-        <div class="mx-auto max-w-7xl px-6 md:px-8">
-            <div class="mt-4 glass rounded-2xl flex items-center justify-between px-5 py-3.5 border border-white/5">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
+            <div class="mt-4 glass rounded-2xl flex items-center justify-between px-4 sm:px-5 py-3.5 border border-white/5">
                 <a href="#top" class="font-display font-semibold tracking-tight text-lg">
                     Abhishek<span class="text-accent2">.</span>
                 </a>
@@ -70,7 +70,7 @@
                     <a href="#contact" class="nav-link hover:text-text transition-colors">Contact</a>
                 </nav>
                 <a href="#contact"
-                    class="magnetic inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#273244] bg-[#0B1220] text-white text-sm font-medium hover:border-[#3b4a60] transition-all duration-300">
+                    class="magnetic hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#273244] bg-[#0B1220] text-white text-sm font-medium hover:border-[#3b4a60] transition-all duration-300">
                     <span class="relative flex h-2 w-2">
                         <span
                             class="absolute inline-flex h-2 w-2 rounded-full bg-emerald-400 opacity-70 animate-ping"></span>
@@ -79,7 +79,37 @@
 
                     <span class="font-medium text-[#f8fafc]">Available for work</span>
                 </a>
+
+                <!-- Hamburger toggle (mobile/tablet only) -->
+                <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav"
+                    aria-label="Toggle navigation menu"
+                    class="md:hidden relative w-10 h-10 flex items-center justify-center rounded-xl border border-white/10 text-text shrink-0">
+                    <span class="hamburger">
+                        <span class="hamburger-line line-1"></span>
+                        <span class="hamburger-line line-2"></span>
+                        <span class="hamburger-line line-3"></span>
+                    </span>
+                </button>
             </div>
+
+            <!-- Mobile nav panel -->
+            <nav id="mobile-nav" class="mobile-nav md:hidden" aria-hidden="true">
+                <div class="mobile-nav-inner glass rounded-2xl border border-white/5">
+                    <a href="#about" class="mobile-nav-link">About</a>
+                    <a href="#skills" class="mobile-nav-link">Skills</a>
+                    <a href="#experience" class="mobile-nav-link">Experience</a>
+                    <a href="#projects" class="mobile-nav-link">Projects</a>
+                    <a href="#clients" class="mobile-nav-link">Clients</a>
+                    <a href="#contact" class="mobile-nav-link">Contact</a>
+                    <a href="#contact" class="mobile-nav-cta">
+                        <span class="relative flex h-2 w-2">
+                            <span class="absolute inline-flex h-2 w-2 rounded-full bg-emerald-400 opacity-70 animate-ping"></span>
+                            <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+                        </span>
+                        Available for work
+                    </a>
+                </div>
+            </nav>
         </div>
     </header>
 
@@ -91,7 +121,7 @@
         <div class="pointer-events-none absolute bottom-0 right-0 w-[600px] h-[600px] rounded-full blur-3xl opacity-20"
             style="background:radial-gradient(circle, var(--accent2), transparent 70%)"></div>
 
-        <div class="relative z-10 mx-auto max-w-6xl px-6 md:px-8 grid lg:grid-cols-2 gap-1 items-center w-full">
+        <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 md:px-8 grid lg:grid-cols-2 gap-10 lg:gap-1 items-center w-full">
             <div id="hero-copy">
                 <a href="#contact"
                     class="magnetic inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#273244] bg-[#0B1220] hover:border-[#3b4a60] transition-all duration-300">
@@ -103,11 +133,11 @@
 
                     <span class="text-[10px] font-medium text-[#94A3B8] tracking-wide">AVAILABLE • JUN 2026</span>
                 </a>
-                <h1 class="mt-5 font-display font-semibold leading-[1.05] text-[2.6rem] sm:text-6xl reveal">
+                <h1 class="mt-5 font-display font-semibold leading-[1.05] text-[2.4rem] sm:text-6xl reveal">
                     Hi, I'm<br />
                     <span class="grad-text">Abhishek Solanki</span>
                 </h1>
-                <div class="mt-5 text-lg text-subtext reveal leading-relaxed">
+                <div class="mt-5 text-base sm:text-lg text-subtext reveal leading-relaxed">
                     I'm a
                     <span class="role-wrapper">
                         <span id="role">Backend Developer</span>
@@ -118,7 +148,7 @@
                     </span>
                 </div>
 
-                <div class="mt-8 flex flex-wrap md:flex-nowrap items-center gap-3 reveal">
+                <div class="mt-8 flex flex-wrap items-center gap-3 reveal">
                     <a href="#projects"
                         class="magnetic btn-primary inline-flex items-center justify-center gap-2 whitespace-nowrap px-4 py-2 rounded-full">
                         View Projects
@@ -163,7 +193,7 @@
                     </a>
                 </div>
 
-                <div class="mt-8 flex items-center gap-8 text-subtext reveal">
+                <div class="mt-8 flex flex-wrap items-center gap-6 sm:gap-8 text-subtext reveal">
 
                     <a href="https://github.com/AbhishekSolanki003/" target="_blank"
                         class="group flex items-center gap-2 hover:text-white transition-all">
@@ -185,16 +215,16 @@
 
 
             <!-- Floating dev workspace mock -->
-            <div class="relative hidden lg:block h-[440px]" id="hero-visual">
+            <div class="relative hero-visual" id="hero-visual">
                 <div
-                    class="float-slow absolute top-0 right-0 w-[420px] rounded-2xl glass glow-border shadow-2xl overflow-hidden">
+                    class="float-slow hero-visual-code w-full max-w-[420px] rounded-2xl glass glow-border shadow-2xl overflow-hidden mx-auto lg:mx-0 lg:absolute lg:top-0 lg:right-0">
                     <div class="flex items-center gap-1.5 px-4 py-3 border-b border-white/5">
                         <span class="w-2.5 h-2.5 rounded-full bg-red-400/70"></span>
                         <span class="w-2.5 h-2.5 rounded-full bg-yellow-400/70"></span>
                         <span class="w-2.5 h-2.5 rounded-full bg-green-400/70"></span>
                         <span class="ml-3 text-xs text-subtext font-mono">UserService.java</span>
                     </div>
-                    <pre class="p-5 text-[13px] leading-relaxed font-mono text-subtext overflow-hidden"><code><span class="text-accent2">@RestController</span>
+                    <pre class="p-4 sm:p-5 text-[12px] sm:text-[13px] leading-relaxed font-mono text-subtext overflow-x-auto"><code><span class="text-accent2">@RestController</span>
 <span class="text-accent2">@RequestMapping</span>(<span class="text-emerald-300">"/api/users"</span>)
 <span class="text-purple-300">public class</span> <span class="text-cyan-200">UserController</span> {
 
@@ -210,23 +240,26 @@
 }</code></pre>
                 </div>
 
-                <div class="float-slow d2 absolute bottom-4 left-0 w-56 rounded-xl glass glow-border p-4 shadow-xl">
-                    <p class="text-xs text-subtext font-mono">Build</p>
-                    <p class="mt-1 text-sm font-semibold text-emerald-300 flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span> Passing · 128 tests
-                    </p>
-                </div>
+                <div class="hero-visual-meta w-full max-w-[420px] mx-auto flex gap-3 lg:contents">
+                    <div class="float-slow d2 hero-visual-build flex-1 min-w-0 lg:flex-none lg:w-56 rounded-xl glass glow-border p-3 sm:p-4 shadow-xl lg:absolute lg:bottom-4 lg:left-0">
+                        <p class="text-xs text-subtext font-mono">Build</p>
+                        <p class="mt-1 text-sm font-semibold text-emerald-300 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse shrink-0"></span>
+                            <span class="truncate">Passing · 128 tests</span>
+                        </p>
+                    </div>
 
-                <div class="float-slow d3 absolute top-40 -left-6 w-44 rounded-xl glass glow-border p-4 shadow-xl">
-                    <p class="text-xs text-subtext font-mono">Latency</p>
-                    <p class="mt-1 text-2xl font-display font-semibold grad-text">42ms</p>
+                    <div class="float-slow d3 hero-visual-latency flex-1 min-w-0 lg:flex-none lg:w-44 rounded-xl glass glow-border p-3 sm:p-4 shadow-xl lg:absolute lg:top-40 lg:-left-6">
+                        <p class="text-xs text-subtext font-mono">Latency</p>
+                        <p class="mt-1 text-2xl font-display font-semibold grad-text">42ms</p>
+                    </div>
                 </div>
             </div>
         </div>
 
 
         <a href="#clients"
-            class="absolute bottom-8 left-1/2 -translate-x-1/2 text-subtext text-xs font-mono flex flex-col items-center gap-2 opacity-70 hover:opacity-100 transition-opacity">
+            class="absolute bottom-8 left-1/2 -translate-x-1/2 text-subtext text-xs font-mono flex-col items-center gap-2 opacity-70 hover:opacity-100 transition-opacity hidden sm:flex">
             scroll
             <span class="w-px h-8 bg-gradient-to-b from-accent2 to-transparent"></span>
         </a>
@@ -236,13 +269,13 @@
 
     <!-- ================= TRUSTED BY ================= -->
     <section id="clients" class="section-pad relative">
-        <div class="mx-auto max-w-6xl px-0 md:px-8">
+        <div class="mx-auto max-w-6xl px-4 sm:px-0 md:px-8">
             <p class="flex items-baseline gap-2.5 reveal">
                 <span class="font-serif italic text-xs text-subtext/40">00</span>
                 <span class="font-mono text-[11px] tracking-[0.2em] text-accent2 uppercase">Trust</span>
             </p>
 
-            <div class="mt-4 grid lg:grid-cols-[1.3fr_0.7fr] items-end gap-16">
+            <div class="mt-4 grid lg:grid-cols-[1.3fr_0.7fr] items-end gap-6 lg:gap-16">
 
                 <h2 class="font-display text-3xl sm:text-5xl font-semibold reveal">
                     Trusted By Businesses & <span class="text-subtext">Organizations</span>
@@ -256,31 +289,31 @@
         </div>
 
         <div class="mt-14 marquee-wrap relative overflow-hidden">
-            <div class="pointer-events-none absolute inset-y-0 left-0 w-24 md:w-40 z-10"
+            <div class="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-24 md:w-40 z-10"
                 style="background:linear-gradient(90deg, var(--bg), transparent)"></div>
-            <div class="pointer-events-none absolute inset-y-0 right-0 w-24 md:w-40 z-10"
+            <div class="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-24 md:w-40 z-10"
                 style="background:linear-gradient(270deg, var(--bg), transparent)"></div>
             <div class="marquee-track" id="marquee-track">
                 <!-- duplicated in JS for seamless loop -->
             </div>
         </div>
 
-        <div class="mt-20 mx-auto max-w-6xl grid grid-cols-2 md:grid-cols-4 gap-6 px-6 md:px-8">
-            <div class="glass glow-border rounded-2xl p-6 text-center reveal">
-                <p class="stat-num text-3xl sm:text-4xl font-semibold grad-text" data-count="6" data-suffix="+">0</p>
-                <p class="mt-2 text-sm text-subtext">Professional Client Websites</p>
+        <div class="mt-20 mx-auto max-w-6xl grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 px-4 sm:px-6 md:px-8">
+            <div class="glass glow-border rounded-2xl p-4 sm:p-6 text-center reveal">
+                <p class="stat-num text-2xl sm:text-3xl md:text-4xl font-semibold grad-text" data-count="6" data-suffix="+">0</p>
+                <p class="mt-2 text-xs sm:text-sm text-subtext">Professional Client Websites</p>
             </div>
-            <div class="glass glow-border rounded-2xl p-6 text-center reveal">
-                <p class="stat-num text-3xl sm:text-4xl font-semibold grad-text" data-count="100" data-suffix="%">0</p>
-                <p class="mt-2 text-sm text-subtext">Satisfied Clients</p>
+            <div class="glass glow-border rounded-2xl p-4 sm:p-6 text-center reveal">
+                <p class="stat-num text-2xl sm:text-3xl md:text-4xl font-semibold grad-text" data-count="100" data-suffix="%">0</p>
+                <p class="mt-2 text-xs sm:text-sm text-subtext">Satisfied Clients</p>
             </div>
-            <div class="glass glow-border rounded-2xl p-6 text-center reveal">
-                <p class="stat-num text-3xl sm:text-4xl font-semibold grad-text" data-count="2" data-suffix="+">0</p>
-                <p class="mt-2 text-sm text-subtext">Years of Development Experience</p>
+            <div class="glass glow-border rounded-2xl p-4 sm:p-6 text-center reveal">
+                <p class="stat-num text-2xl sm:text-3xl md:text-4xl font-semibold grad-text" data-count="2" data-suffix="+">0</p>
+                <p class="mt-2 text-xs sm:text-sm text-subtext">Years of Development Experience</p>
             </div>
-            <div class="glass glow-border rounded-2xl p-6 text-center reveal">
-                <p class="stat-num text-3xl sm:text-4xl font-semibold grad-text" data-count="10" data-suffix="+">0</p>
-                <p class="mt-2 text-sm text-subtext">Major Projects Completed</p>
+            <div class="glass glow-border rounded-2xl p-4 sm:p-6 text-center reveal">
+                <p class="stat-num text-2xl sm:text-3xl md:text-4xl font-semibold grad-text" data-count="10" data-suffix="+">0</p>
+                <p class="mt-2 text-xs sm:text-sm text-subtext">Major Projects Completed</p>
             </div>
         </div>
     </section>
@@ -288,7 +321,7 @@
     <!-- ================= ABOUT ================= -->
 
     <section id="about" class="section-pad relative">
-        <div class="mx-auto max-w-6xl px-0 md:px-8 grid lg:grid-cols-[0.85fr_1.15fr] gap-16 items-start">
+        <div class="mx-auto max-w-6xl px-4 sm:px-0 md:px-8 grid lg:grid-cols-[0.85fr_1.15fr] gap-10 lg:gap-16 items-start">
 
             <!-- Sticky left rail: heading + photo + meta -->
             <div class="reveal lg:sticky lg:top-32 self-start w-full max-w-sm mx-auto lg:mx-0">
@@ -296,7 +329,7 @@
                     <span class="font-serif italic text-xs text-subtext/40">01</span>
                     <span class="font-mono text-[11px] tracking-[0.2em] text-accent2 uppercase">About</span>
                 </p>
-                <h2 class="mt-4 font-serif text-3xl sm:text-4xl font-medium leading-tight">
+                <h2 class="mt-4 font-serif text-2xl sm:text-3xl md:text-4xl font-medium leading-tight">
                     A student who <em class="italic text-subtext">ships</em> like a senior.
                 </h2>
 
@@ -304,13 +337,13 @@
                     <div
                         class="aspect-[4/5] rounded-3xl glass glow-border overflow-hidden flex flex-col items-center justify-center bg-gradient-to-br from-accent/15 via-card to-accent2/10">
                         <div
-                            class="w-24 h-24 rounded-full bg-gradient-to-br from-accent to-accent2 flex items-center justify-center shadow-lg shadow-accent/20">
-                            <span class="font-serif text-3xl font-semibold text-white">AS</span>
+                            class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-accent to-accent2 flex items-center justify-center shadow-lg shadow-accent/20">
+                            <span class="font-serif text-2xl sm:text-3xl font-semibold text-white">AS</span>
                         </div>
                         <p class="mt-5 text-xs font-mono tracking-[0.2em] text-subtext/70">PHOTO · PLACEHOLDER</p>
                     </div>
                     <div
-                        class="absolute inset-x-0 bottom-0 flex items-center justify-between px-5 py-4 text-[11px] font-mono tracking-wide text-subtext border-t border-white/5">
+                        class="absolute inset-x-0 bottom-0 flex items-center justify-between px-4 sm:px-5 py-4 text-[10px] sm:text-[11px] font-mono tracking-wide text-subtext border-t border-white/5">
                         <span>ABHISHEK · SOLANKI</span>
                         <span>IND · 2026</span>
                     </div>
@@ -319,13 +352,13 @@
 
             <!-- Scrolling right column: editorial intro + timeline -->
             <div>
-                <div class="space-y-12">
-                    <div class="reveal flex gap-6 sm:gap-8">
+                <div class="space-y-10 sm:space-y-12">
+                    <div class="reveal flex gap-4 sm:gap-6 md:gap-8">
                         <span
-                            class="font-serif italic text-4xl sm:text-5xl text-white/15 leading-none shrink-0">01</span>
+                            class="font-serif italic text-3xl sm:text-4xl md:text-5xl text-white/15 leading-none shrink-0">01</span>
                         <div>
-                            <h3 class="font-serif text-xl sm:text-2xl font-medium">The Engineer</h3>
-                            <p class="mt-3 text-subtext leading-relaxed max-w-lg">
+                            <h3 class="font-serif text-lg sm:text-xl md:text-2xl font-medium">The Engineer</h3>
+                            <p class="mt-3 text-subtext leading-relaxed max-w-lg text-sm sm:text-base">
                                 Computer Engineering student who fell for the elegance of a well-designed API
                                 long before the tools became cool. I think in schemas, sequences, and clean
                                 interfaces.
@@ -333,12 +366,12 @@
                         </div>
                     </div>
 
-                    <div class="reveal flex gap-6 sm:gap-8">
+                    <div class="reveal flex gap-4 sm:gap-6 md:gap-8">
                         <span
-                            class="font-serif italic text-4xl sm:text-5xl text-white/15 leading-none shrink-0">02</span>
+                            class="font-serif italic text-3xl sm:text-4xl md:text-5xl text-white/15 leading-none shrink-0">02</span>
                         <div>
-                            <h3 class="font-serif text-xl sm:text-2xl font-medium">The Craft</h3>
-                            <p class="mt-3 text-subtext leading-relaxed max-w-lg">
+                            <h3 class="font-serif text-lg sm:text-xl md:text-2xl font-medium">The Craft</h3>
+                            <p class="mt-3 text-subtext leading-relaxed max-w-lg text-sm sm:text-base">
                                 Java, React, Node, MongoDB, SQL — I reach for the boring, reliable stack when
                                 it earns its keep, and I sweat the details others skip: idempotency, indexes,
                                 and honest error contracts.
@@ -346,12 +379,12 @@
                         </div>
                     </div>
 
-                    <div class="reveal flex gap-6 sm:gap-8">
+                    <div class="reveal flex gap-4 sm:gap-6 md:gap-8">
                         <span
-                            class="font-serif italic text-4xl sm:text-5xl text-white/15 leading-none shrink-0">03</span>
+                            class="font-serif italic text-3xl sm:text-4xl md:text-5xl text-white/15 leading-none shrink-0">03</span>
                         <div>
-                            <h3 class="font-serif text-xl sm:text-2xl font-medium">The Mission</h3>
-                            <p class="mt-3 text-subtext leading-relaxed max-w-lg">
+                            <h3 class="font-serif text-lg sm:text-xl md:text-2xl font-medium">The Mission</h3>
+                            <p class="mt-3 text-subtext leading-relaxed max-w-lg text-sm sm:text-base">
                                 Build software that ships, scales, and stays honest under load. My work has
                                 served real businesses, real users, and enough late nights to keep the deploy
                                 pipeline warm.
@@ -360,46 +393,46 @@
                     </div>
                 </div>
 
-                <div class="mt-12 flex flex-wrap gap-3 reveal">
-                    <span class="text-xs font-mono text-subtext border border-white/10 rounded-full px-4 py-2">Computer
+                <div class="mt-12 flex flex-wrap gap-2.5 sm:gap-3 reveal">
+                    <span class="text-xs font-mono text-subtext border border-white/10 rounded-full px-3 sm:px-4 py-1.5 sm:py-2">Computer
                         Engineering Student</span>
-                    <span class="text-xs font-mono text-subtext border border-white/10 rounded-full px-4 py-2">Java
+                    <span class="text-xs font-mono text-subtext border border-white/10 rounded-full px-3 sm:px-4 py-1.5 sm:py-2">Java
                         Developer</span>
-                    <span class="text-xs font-mono text-subtext border border-white/10 rounded-full px-4 py-2">Backend
+                    <span class="text-xs font-mono text-subtext border border-white/10 rounded-full px-3 sm:px-4 py-1.5 sm:py-2">Backend
                         Developer</span>
-                    <span class="text-xs font-mono text-subtext border border-white/10 rounded-full px-4 py-2">Full
+                    <span class="text-xs font-mono text-subtext border border-white/10 rounded-full px-3 sm:px-4 py-1.5 sm:py-2">Full
                         Stack Engineer</span>
-                    <span class="text-xs font-mono text-subtext border border-white/10 rounded-full px-4 py-2">Problem
+                    <span class="text-xs font-mono text-subtext border border-white/10 rounded-full px-3 sm:px-4 py-1.5 sm:py-2">Problem
                         Solver</span>
                 </div>
 
                 <!-- Timeline -->
                 <div class="mt-20">
                     <p class="eyebrow reveal">timeline</p>
-                    <div class="mt-8 space-y-8 border-l border-white/10 pl-7">
+                    <div class="mt-8 space-y-8 border-l border-white/10 pl-5 sm:pl-7">
                         <div class="relative reveal">
                             <span
-                                class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-accent2 ring-4 ring-accent2/15"></span>
+                                class="absolute -left-[27px] sm:-left-[31px] top-1.5 w-3 h-3 rounded-full bg-accent2 ring-4 ring-accent2/15"></span>
                             <p class="font-mono text-xs text-accent2">2022</p>
-                            <p class="mt-1.5 font-medium">Computer Engineering — began</p>
+                            <p class="mt-1.5 font-medium text-sm sm:text-base">Computer Engineering — began</p>
                         </div>
                         <div class="relative reveal">
                             <span
-                                class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-accent2/80 ring-4 ring-accent2/10"></span>
+                                class="absolute -left-[27px] sm:-left-[31px] top-1.5 w-3 h-3 rounded-full bg-accent2/80 ring-4 ring-accent2/10"></span>
                             <p class="font-mono text-xs text-accent2">2023</p>
-                            <p class="mt-1.5 font-medium">First freelance client shipped</p>
+                            <p class="mt-1.5 font-medium text-sm sm:text-base">First freelance client shipped</p>
                         </div>
                         <div class="relative reveal">
                             <span
-                                class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-accent2/60 ring-4 ring-accent2/5"></span>
+                                class="absolute -left-[27px] sm:-left-[31px] top-1.5 w-3 h-3 rounded-full bg-accent2/60 ring-4 ring-accent2/5"></span>
                             <p class="font-mono text-xs text-accent2">2024</p>
-                            <p class="mt-1.5 font-medium">Java + backend deep-dive · SecureMEDX</p>
+                            <p class="mt-1.5 font-medium text-sm sm:text-base">Java + backend deep-dive · SecureMEDX</p>
                         </div>
                         <div class="relative reveal">
                             <span
-                                class="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-accent2/40 ring-4 ring-accent2/5"></span>
+                                class="absolute -left-[27px] sm:-left-[31px] top-1.5 w-3 h-3 rounded-full bg-accent2/40 ring-4 ring-accent2/5"></span>
                             <p class="font-mono text-xs text-accent2">2025</p>
-                            <p class="mt-1.5 font-medium">Software Intern @ Taarangan · Learning Spring / Kafka</p>
+                            <p class="mt-1.5 font-medium text-sm sm:text-base">Software Intern @ Taarangan · Learning Spring / Kafka</p>
                         </div>
                     </div>
                 </div>
@@ -411,12 +444,12 @@
     </section>
     <!-- ================= SKILLS ================= -->
     <section id="skills" class="section-pad relative bg-grid">
-        <div class="mx-auto max-w-6xl px-0 md:px-8">
+        <div class="mx-auto max-w-6xl px-4 sm:px-0 md:px-8">
             <p class="flex items-baseline gap-2.5 reveal">
                 <span class="font-serif italic text-xs text-subtext/40">02</span>
                 <span class="font-mono text-[11px] tracking-[0.2em] text-accent2 uppercase">Skills</span>
             </p>
-            <div class="mt-4 grid lg:grid-cols-[1.3fr_0.7fr] items-end gap-16">
+            <div class="mt-4 grid lg:grid-cols-[1.3fr_0.7fr] items-end gap-6 lg:gap-16">
 
                 <h2 class="font-display text-3xl sm:text-5xl font-semibold reveal">
                     Skills & <span class="text-subtext">Stack</span>
@@ -427,7 +460,7 @@
                 </p>
 
             </div>
-            <div class="mt-14 grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="skills-grid">
+            <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6" id="skills-grid">
                 <!-- filled by data below, static markup for clarity -->
             </div>
         </div>
@@ -435,24 +468,24 @@
 
     <!-- ================= EXPERIENCE ================= -->
     <section id="experience" class="section-pad relative">
-        <div class="mx-auto max-w-6xl px-0 md:px-8">
+        <div class="mx-auto max-w-6xl px-4 sm:px-0 md:px-8">
             <p class="flex items-baseline gap-2.5 reveal">
                 <span class="font-serif italic text-xs text-subtext/40">03</span>
                 <span class="font-mono text-[11px] tracking-[0.2em] text-accent2 uppercase">Experience</span>
             </p>
-            <h2 class="mt-4 font-display text-3xl sm:text-4xl font-semibold reveal">Where I've Worked</h2>
+            <h2 class="mt-4 font-display text-2xl sm:text-3xl md:text-4xl font-semibold reveal">Where I've Worked</h2>
 
-            <div class="mt-14 glass glow-border rounded-3xl p-8 md:p-10 reveal relative">
+            <div class="mt-14 glass glow-border rounded-3xl p-6 sm:p-8 md:p-10 reveal relative">
                 <a href="#"
-                    class="absolute top-7 right-7 md:top-9 md:right-9 w-10 h-10 rounded-xl border border-white/10 flex items-center justify-center text-subtext hover:text-accent2 hover:border-accent2/40 transition-colors">
+                    class="absolute top-6 right-6 sm:top-7 sm:right-7 md:top-9 md:right-9 w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-white/10 flex items-center justify-center text-subtext hover:text-accent2 hover:border-accent2/40 transition-colors">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M7 17L17 7M17 7H8m9 0v9" />
                     </svg>
                 </a>
 
-                <div class="flex flex-wrap items-center gap-3">
-                    <h3 class="text-xl sm:text-2xl font-serif font-medium">Software Developer Intern</h3>
+                <div class="flex flex-wrap items-center gap-3 pr-12 sm:pr-14">
+                    <h3 class="text-lg sm:text-xl md:text-2xl font-serif font-medium">Software Developer Intern</h3>
                 </div>
                 <p class="mt-2 text-subtext">Taarangan Consultancy</p>
 
@@ -487,17 +520,17 @@
                         version control practices and modular architecture across services.</li>
                 </ul>
 
-                <div class="mt-6 flex flex-wrap gap-2.5">
+                <div class="mt-6 flex flex-wrap gap-2 sm:gap-2.5">
                     <span
-                        class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3.5 py-1.5">Java</span>
+                        class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3 sm:px-3.5 py-1.5">Java</span>
                     <span
-                        class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3.5 py-1.5">Node.js</span>
+                        class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3 sm:px-3.5 py-1.5">Node.js</span>
                     <span
-                        class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3.5 py-1.5">Express</span>
+                        class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3 sm:px-3.5 py-1.5">Express</span>
                     <span
-                        class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3.5 py-1.5">MongoDB</span>
+                        class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3 sm:px-3.5 py-1.5">MongoDB</span>
                     <span
-                        class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3.5 py-1.5">React</span>
+                        class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3 sm:px-3.5 py-1.5">React</span>
                 </div>
             </div>
         </div>
@@ -506,54 +539,54 @@
 
     <!-- ================= PROJECTS ================= -->
     <section id="projects" class="section-pad relative">
-        <div class="mx-auto max-w-6xl px-0 md:px-8">
+        <div class="mx-auto max-w-6xl px-4 sm:px-0 md:px-8">
             <p class="flex items-baseline gap-2.5 reveal">
                 <span class="font-serif italic text-xs text-subtext/40">04</span>
                 <span class="font-mono text-[11px] tracking-[0.2em] text-accent2 uppercase">Selected Work</span>
             </p>
-            <h2 class="mt-4 font-serif text-3xl sm:text-5xl font-medium leading-tight reveal max-w-3xl">
+            <h2 class="mt-4 font-serif text-2xl sm:text-3xl md:text-5xl font-medium leading-tight reveal max-w-3xl">
                 Projects I've shipped, <em class="italic text-subtext">and I'm proud of.</em>
             </h2>
 
-            <div class="mt-16 space-y-20">
+            <div class="mt-16 space-y-16 sm:space-y-20">
 
                 <!-- Project 1 -->
-                <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center reveal">
+                <div class="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center reveal">
                     <div
                         class="relative rounded-3xl overflow-hidden glow-border aspect-[4/3] bg-gradient-to-br from-accent/25 via-card to-accent2/10 flex items-center justify-center">
-                        <svg class="w-20 h-20 text-subtext/25" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-16 h-16 sm:w-20 sm:h-20 text-subtext/25" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
                                 d="M9 17v-2a4 4 0 014-4h4M13 7l4 4-4 4M5 21V3" />
                         </svg>
-                        <div class="absolute top-5 left-5 flex items-center gap-2">
+                        <div class="absolute top-3 left-3 sm:top-5 sm:left-5 flex flex-wrap items-center gap-2">
                             <span
-                                class="text-[11px] font-mono text-text/90 bg-black/40 backdrop-blur rounded-full px-3 py-1.5">01
+                                class="text-[10px] sm:text-[11px] font-mono text-text/90 bg-black/40 backdrop-blur rounded-full px-2.5 sm:px-3 py-1 sm:py-1.5">01
                                 / 03</span>
                             <span
-                                class="text-[11px] font-mono text-subtext bg-black/30 backdrop-blur rounded-full px-3 py-1.5">2025</span>
+                                class="text-[10px] sm:text-[11px] font-mono text-subtext bg-black/30 backdrop-blur rounded-full px-2.5 sm:px-3 py-1 sm:py-1.5">2025</span>
                             <span
-                                class="text-[11px] font-mono text-accent2 bg-black/30 backdrop-blur rounded-full px-3 py-1.5">Full
+                                class="text-[10px] sm:text-[11px] font-mono text-accent2 bg-black/30 backdrop-blur rounded-full px-2.5 sm:px-3 py-1 sm:py-1.5">Full
                                 Stack</span>
                         </div>
-                        <div class="absolute bottom-5 right-5 flex items-center gap-2">
+                        <div class="absolute bottom-3 right-3 sm:bottom-5 sm:right-5 flex items-center gap-2">
                             <a href="#"
-                                class="text-[11px] font-medium text-text/90 bg-black/40 backdrop-blur rounded-full px-3 py-1.5 flex items-center gap-1 hover:text-accent2 transition-colors">Live
+                                class="text-[10px] sm:text-[11px] font-medium text-text/90 bg-black/40 backdrop-blur rounded-full px-2.5 sm:px-3 py-1 sm:py-1.5 flex items-center gap-1 hover:text-accent2 transition-colors">Live
                                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                                 </svg></a>
                             <a href="#"
-                                class="text-[11px] font-medium text-text/90 bg-black/40 backdrop-blur rounded-full px-3 py-1.5 hover:text-accent2 transition-colors">Code</a>
+                                class="text-[10px] sm:text-[11px] font-medium text-text/90 bg-black/40 backdrop-blur rounded-full px-2.5 sm:px-3 py-1 sm:py-1.5 hover:text-accent2 transition-colors">Code</a>
                             <a href="#"
-                                class="text-[11px] font-medium text-text/90 bg-black/40 backdrop-blur rounded-full px-3 py-1.5 hover:text-accent2 transition-colors">Case</a>
+                                class="text-[10px] sm:text-[11px] font-medium text-text/90 bg-black/40 backdrop-blur rounded-full px-2.5 sm:px-3 py-1 sm:py-1.5 hover:text-accent2 transition-colors">Case</a>
                         </div>
                     </div>
                     <div>
-                        <span class="font-serif italic text-4xl sm:text-5xl text-white/15 leading-none">01</span>
-                        <h3 class="mt-3 font-serif text-2xl sm:text-3xl font-medium">Git Automator</h3>
-                        <p class="mt-2 font-serif italic text-subtext/90">Automate repositories, PRs and Git rituals.
+                        <span class="font-serif italic text-3xl sm:text-4xl md:text-5xl text-white/15 leading-none">01</span>
+                        <h3 class="mt-3 font-serif text-xl sm:text-2xl md:text-3xl font-medium">Git Automator</h3>
+                        <p class="mt-2 font-serif italic text-subtext/90 text-sm sm:text-base">Automate repositories, PRs and Git rituals.
                         </p>
-                        <p class="mt-5 text-subtext leading-relaxed max-w-lg">
+                        <p class="mt-5 text-subtext leading-relaxed max-w-lg text-sm sm:text-base">
                             A control panel for GitHub power users. Batch operations, PR automation, repo
                             scaffolding, and one-click Git rituals — wired to the GitHub API with a friendly
                             React front.
@@ -569,58 +602,58 @@
                                     class="mt-2 w-1 h-1 rounded-full bg-accent2 shrink-0"></span>PR creation & merge
                                 automation</li>
                         </ul>
-                        <div class="mt-6 flex flex-wrap gap-2.5">
+                        <div class="mt-6 flex flex-wrap gap-2 sm:gap-2.5">
                             <span
-                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3.5 py-1.5">React</span>
+                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3 sm:px-3.5 py-1.5">React</span>
                             <span
-                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3.5 py-1.5">Node.js</span>
+                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3 sm:px-3.5 py-1.5">Node.js</span>
                             <span
-                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3.5 py-1.5">Express</span>
+                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3 sm:px-3.5 py-1.5">Express</span>
                             <span
-                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3.5 py-1.5">GitHub
+                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3 sm:px-3.5 py-1.5">GitHub
                                 API</span>
                             <span
-                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3.5 py-1.5">Tailwind</span>
+                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3 sm:px-3.5 py-1.5">Tailwind</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Project 2 -->
-                <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center reveal">
+                <div class="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center reveal">
                     <div
                         class="lg:order-2 relative rounded-3xl overflow-hidden glow-border aspect-[4/3] bg-gradient-to-br from-accent2/25 via-card to-accent/10 flex items-center justify-center">
-                        <svg class="w-20 h-20 text-subtext/25" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-16 h-16 sm:w-20 sm:h-20 text-subtext/25" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
                                 d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                         </svg>
-                        <div class="absolute top-5 left-5 flex items-center gap-2">
+                        <div class="absolute top-3 left-3 sm:top-5 sm:left-5 flex flex-wrap items-center gap-2">
                             <span
-                                class="text-[11px] font-mono text-text/90 bg-black/40 backdrop-blur rounded-full px-3 py-1.5">02
+                                class="text-[10px] sm:text-[11px] font-mono text-text/90 bg-black/40 backdrop-blur rounded-full px-2.5 sm:px-3 py-1 sm:py-1.5">02
                                 / 03</span>
                             <span
-                                class="text-[11px] font-mono text-subtext bg-black/30 backdrop-blur rounded-full px-3 py-1.5">2024</span>
+                                class="text-[10px] sm:text-[11px] font-mono text-subtext bg-black/30 backdrop-blur rounded-full px-2.5 sm:px-3 py-1 sm:py-1.5">2024</span>
                             <span
-                                class="text-[11px] font-mono text-accent2 bg-black/30 backdrop-blur rounded-full px-3 py-1.5">Backend
+                                class="text-[10px] sm:text-[11px] font-mono text-accent2 bg-black/30 backdrop-blur rounded-full px-2.5 sm:px-3 py-1 sm:py-1.5">Backend
                                 Lead</span>
                         </div>
-                        <div class="absolute bottom-5 right-5 flex items-center gap-2">
+                        <div class="absolute bottom-3 right-3 sm:bottom-5 sm:right-5 flex items-center gap-2">
                             <a href="#"
-                                class="text-[11px] font-medium text-text/90 bg-black/40 backdrop-blur rounded-full px-3 py-1.5 flex items-center gap-1 hover:text-accent2 transition-colors">Live
+                                class="text-[10px] sm:text-[11px] font-medium text-text/90 bg-black/40 backdrop-blur rounded-full px-2.5 sm:px-3 py-1 sm:py-1.5 flex items-center gap-1 hover:text-accent2 transition-colors">Live
                                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                                 </svg></a>
                             <a href="#"
-                                class="text-[11px] font-medium text-text/90 bg-black/40 backdrop-blur rounded-full px-3 py-1.5 hover:text-accent2 transition-colors">Code</a>
+                                class="text-[10px] sm:text-[11px] font-medium text-text/90 bg-black/40 backdrop-blur rounded-full px-2.5 sm:px-3 py-1 sm:py-1.5 hover:text-accent2 transition-colors">Code</a>
                             <a href="#"
-                                class="text-[11px] font-medium text-text/90 bg-black/40 backdrop-blur rounded-full px-3 py-1.5 hover:text-accent2 transition-colors">Case</a>
+                                class="text-[10px] sm:text-[11px] font-medium text-text/90 bg-black/40 backdrop-blur rounded-full px-2.5 sm:px-3 py-1 sm:py-1.5 hover:text-accent2 transition-colors">Case</a>
                         </div>
                     </div>
                     <div class="lg:order-1">
-                        <span class="font-serif italic text-4xl sm:text-5xl text-white/15 leading-none">02</span>
-                        <h3 class="mt-3 font-serif text-2xl sm:text-3xl font-medium">SecureMEDX</h3>
-                        <p class="mt-2 font-serif italic text-subtext/90">Blockchain-backed healthcare records.</p>
-                        <p class="mt-5 text-subtext leading-relaxed max-w-lg">
+                        <span class="font-serif italic text-3xl sm:text-4xl md:text-5xl text-white/15 leading-none">02</span>
+                        <h3 class="mt-3 font-serif text-xl sm:text-2xl md:text-3xl font-medium">SecureMEDX</h3>
+                        <p class="mt-2 font-serif italic text-subtext/90 text-sm sm:text-base">Blockchain-backed healthcare records.</p>
+                        <p class="mt-5 text-subtext leading-relaxed max-w-lg text-sm sm:text-base">
                             A healthcare platform with role-based authentication for patients, doctors and
                             admins. Records are anchored to a blockchain ledger, with appointments and
                             patient timelines built on a hardened API surface.
@@ -636,57 +669,57 @@
                                     class="mt-2 w-1 h-1 rounded-full bg-accent2 shrink-0"></span>Appointments & patient
                                 management</li>
                         </ul>
-                        <div class="mt-6 flex flex-wrap gap-2.5">
+                        <div class="mt-6 flex flex-wrap gap-2 sm:gap-2.5">
                             <span
-                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3.5 py-1.5">Node.js</span>
+                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3 sm:px-3.5 py-1.5">Node.js</span>
                             <span
-                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3.5 py-1.5">MongoDB</span>
+                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3 sm:px-3.5 py-1.5">MongoDB</span>
                             <span
-                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3.5 py-1.5">Solidity</span>
+                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3 sm:px-3.5 py-1.5">Solidity</span>
                             <span
-                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3.5 py-1.5">React</span>
+                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3 sm:px-3.5 py-1.5">React</span>
                             <span
-                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3.5 py-1.5">JWT</span>
+                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3 sm:px-3.5 py-1.5">JWT</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Project 3 -->
-                <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center reveal">
+                <div class="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center reveal">
                     <div
                         class="relative rounded-3xl overflow-hidden glow-border aspect-[4/3] bg-gradient-to-br from-accent/20 via-card to-accent2/20 flex items-center justify-center">
-                        <svg class="w-20 h-20 text-subtext/25" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-16 h-16 sm:w-20 sm:h-20 text-subtext/25" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
                                 d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                         </svg>
-                        <div class="absolute top-5 left-5 flex items-center gap-2">
+                        <div class="absolute top-3 left-3 sm:top-5 sm:left-5 flex flex-wrap items-center gap-2">
                             <span
-                                class="text-[11px] font-mono text-text/90 bg-black/40 backdrop-blur rounded-full px-3 py-1.5">03
+                                class="text-[10px] sm:text-[11px] font-mono text-text/90 bg-black/40 backdrop-blur rounded-full px-2.5 sm:px-3 py-1 sm:py-1.5">03
                                 / 03</span>
                             <span
-                                class="text-[11px] font-mono text-subtext bg-black/30 backdrop-blur rounded-full px-3 py-1.5">2024</span>
+                                class="text-[10px] sm:text-[11px] font-mono text-subtext bg-black/30 backdrop-blur rounded-full px-2.5 sm:px-3 py-1 sm:py-1.5">2024</span>
                             <span
-                                class="text-[11px] font-mono text-accent2 bg-black/30 backdrop-blur rounded-full px-3 py-1.5">Full
+                                class="text-[10px] sm:text-[11px] font-mono text-accent2 bg-black/30 backdrop-blur rounded-full px-2.5 sm:px-3 py-1 sm:py-1.5">Full
                                 Stack</span>
                         </div>
-                        <div class="absolute bottom-5 right-5 flex items-center gap-2">
+                        <div class="absolute bottom-3 right-3 sm:bottom-5 sm:right-5 flex items-center gap-2">
                             <a href="https://ferreafashion.com/"
-                                class="text-[11px] font-medium text-text/90 bg-black/40 backdrop-blur rounded-full px-3 py-1.5 flex items-center gap-1 hover:text-accent2 transition-colors">Live
+                                class="text-[10px] sm:text-[11px] font-medium text-text/90 bg-black/40 backdrop-blur rounded-full px-2.5 sm:px-3 py-1 sm:py-1.5 flex items-center gap-1 hover:text-accent2 transition-colors">Live
                                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                                 </svg></a>
                             <a href="#"
-                                class="text-[11px] font-medium text-text/90 bg-black/40 backdrop-blur rounded-full px-3 py-1.5 hover:text-accent2 transition-colors">Code</a>
+                                class="text-[10px] sm:text-[11px] font-medium text-text/90 bg-black/40 backdrop-blur rounded-full px-2.5 sm:px-3 py-1 sm:py-1.5 hover:text-accent2 transition-colors">Code</a>
                             <a href="#"
-                                class="text-[11px] font-medium text-text/90 bg-black/40 backdrop-blur rounded-full px-3 py-1.5 hover:text-accent2 transition-colors">Case</a>
+                                class="text-[10px] sm:text-[11px] font-medium text-text/90 bg-black/40 backdrop-blur rounded-full px-2.5 sm:px-3 py-1 sm:py-1.5 hover:text-accent2 transition-colors">Case</a>
                         </div>
                     </div>
                     <div>
-                        <span class="font-serif italic text-4xl sm:text-5xl text-white/15 leading-none">03</span>
-                        <h3 class="mt-3 font-serif text-2xl sm:text-3xl font-medium">E-Commerce Platform</h3>
-                        <p class="mt-2 font-serif italic text-subtext/90">A production-grade shopping experience.</p>
-                        <p class="mt-5 text-subtext leading-relaxed max-w-lg">
+                        <span class="font-serif italic text-3xl sm:text-4xl md:text-5xl text-white/15 leading-none">03</span>
+                        <h3 class="mt-3 font-serif text-xl sm:text-2xl md:text-3xl font-medium">E-Commerce Platform</h3>
+                        <p class="mt-2 font-serif italic text-subtext/90 text-sm sm:text-base">A production-grade shopping experience.</p>
+                        <p class="mt-5 text-subtext leading-relaxed max-w-lg text-sm sm:text-base">
                             End-to-end e-commerce: product catalog, cart, secure checkout, and admin
                             dashboard. Responsive, accessible, and paved for scale with a clean,
                             service-oriented backend.
@@ -702,17 +735,17 @@
                                     class="mt-2 w-1 h-1 rounded-full bg-accent2 shrink-0"></span>Admin dashboard for
                                 orders & inventory</li>
                         </ul>
-                        <div class="mt-6 flex flex-wrap gap-2.5">
+                        <div class="mt-6 flex flex-wrap gap-2 sm:gap-2.5">
                             <span
-                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3.5 py-1.5">React</span>
+                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3 sm:px-3.5 py-1.5">React</span>
                             <span
-                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3.5 py-1.5">Node.js</span>
+                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3 sm:px-3.5 py-1.5">Node.js</span>
                             <span
-                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3.5 py-1.5">Express</span>
+                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3 sm:px-3.5 py-1.5">Express</span>
                             <span
-                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3.5 py-1.5">MongoDB</span>
+                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3 sm:px-3.5 py-1.5">MongoDB</span>
                             <span
-                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3.5 py-1.5">Stripe</span>
+                                class="text-xs font-mono text-text/90 border border-white/10 rounded-full px-3 sm:px-3.5 py-1.5">Stripe</span>
                         </div>
                     </div>
                 </div>
@@ -725,17 +758,17 @@
 
     <!-- ================= ACHIEVEMENTS ================= -->
     <section id="achievements" class="section-pad relative">
-        <div class="mx-auto max-w-6xl px-0 md:px-8">
+        <div class="mx-auto max-w-6xl px-4 sm:px-0 md:px-8">
             <p class="flex items-baseline gap-2.5 reveal">
                 <span class="font-serif italic text-xs text-subtext/40">05</span>
                 <span class="font-mono text-[11px] tracking-[0.2em] text-accent2 uppercase">Achievements</span>
             </p>
-            <h2 class="mt-4 font-serif text-4xl sm:text-5xl font-medium leading-tight reveal">
+            <h2 class="mt-4 font-serif text-3xl sm:text-4xl md:text-5xl font-medium leading-tight reveal">
                 Moments that <em class="italic text-subtext">shaped me.</em>
             </h2>
 
-            <div class="mt-14 grid sm:grid-cols-3 gap-6">
-                <div class="glass rounded-2xl p-7 reveal">
+            <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                <div class="glass rounded-2xl p-6 sm:p-7 reveal">
                     <div
                         class="w-11 h-11 rounded-xl bg-gradient-to-br from-accent to-accent2 flex items-center justify-center">
                         <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -744,14 +777,14 @@
                         </svg>
                     </div>
                     <p class="mt-6 text-xs font-mono tracking-wide text-accent2">2024</p>
-                    <h3 class="mt-2 font-serif text-xl font-medium">Runner-Up</h3>
+                    <h3 class="mt-2 font-serif text-lg sm:text-xl font-medium">Runner-Up</h3>
                     <p class="mt-1 text-sm text-text/90">DevOps VAP Project Exhibition</p>
                     <p class="mt-3 text-sm text-subtext leading-relaxed">
                         Recognized for a production-grade CI/CD pipeline demo across a multi-service architecture.
                     </p>
                 </div>
 
-                <div class="glass rounded-2xl p-7 reveal">
+                <div class="glass rounded-2xl p-6 sm:p-7 reveal">
                     <div
                         class="w-11 h-11 rounded-xl bg-gradient-to-br from-accent to-accent2 flex items-center justify-center">
                         <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -760,14 +793,14 @@
                         </svg>
                     </div>
                     <p class="mt-6 text-xs font-mono tracking-wide text-accent2">2023 – PRESENT</p>
-                    <h3 class="mt-2 font-serif text-xl font-medium">Technical Member</h3>
+                    <h3 class="mt-2 font-serif text-lg sm:text-xl font-medium">Technical Member</h3>
                     <p class="mt-1 text-sm text-text/90">ACES — Association of Computer Engineering Students</p>
                     <p class="mt-3 text-sm text-subtext leading-relaxed">
                         Led workshops on backend fundamentals, Git workflows, and API design.
                     </p>
                 </div>
 
-                <div class="glass rounded-2xl p-7 reveal">
+                <div class="glass rounded-2xl p-6 sm:p-7 reveal">
                     <div
                         class="w-11 h-11 rounded-xl bg-gradient-to-br from-accent to-accent2 flex items-center justify-center">
                         <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -776,7 +809,7 @@
                         </svg>
                     </div>
                     <p class="mt-6 text-xs font-mono tracking-wide text-accent2">2023 – PRESENT</p>
-                    <h3 class="mt-2 font-serif text-xl font-medium">Volunteer</h3>
+                    <h3 class="mt-2 font-serif text-lg sm:text-xl font-medium">Volunteer</h3>
                     <p class="mt-1 text-sm text-text/90">NSS — National Service Scheme</p>
                     <p class="mt-3 text-sm text-subtext leading-relaxed">
                         Community outreach and tech-for-good initiatives.
@@ -788,43 +821,43 @@
 
     <!-- ================= CODING STATS ================= -->
     <section id="stats" class="section-pad relative">
-        <div class="mx-auto max-w-6xl px-0 md:px-8">
+        <div class="mx-auto max-w-6xl px-4 sm:px-0 md:px-8">
             <p class="flex items-baseline gap-2.5 reveal">
                 <span class="font-serif italic text-xs text-subtext/40">06</span>
                 <span class="font-mono text-[11px] tracking-[0.2em] text-accent2 uppercase">By the numbers</span>
             </p>
-            <h2 class="mt-4 font-serif text-4xl sm:text-5xl font-medium leading-tight reveal">
+            <h2 class="mt-4 font-serif text-3xl sm:text-4xl md:text-5xl font-medium leading-tight reveal">
                 The work, <em class="italic text-subtext">counted.</em>
             </h2>
 
-            <div class="mt-16 grid sm:grid-cols-3">
+            <div class="mt-16 grid grid-cols-2 sm:grid-cols-3">
                 <div class="pb-8 sm:pb-10 border-b sm:border-b-0 border-white/10 reveal">
-                    <p class="stat-num font-serif text-5xl sm:text-6xl font-medium" data-count="10" data-suffix="+">0
+                    <p class="stat-num font-serif text-3xl sm:text-5xl md:text-6xl font-medium" data-count="10" data-suffix="+">0
                     </p>
-                    <p class="mt-3 text-sm text-subtext">Projects Completed</p>
+                    <p class="mt-3 text-xs sm:text-sm text-subtext">Projects Completed</p>
                 </div>
-                <div class="py-8 sm:py-0 sm:pl-10 sm:border-l border-white/10 border-b sm:border-b-0 reveal">
-                    <p class="stat-num font-serif text-5xl sm:text-6xl font-medium" data-count="6" data-suffix="+">0</p>
-                    <p class="mt-3 text-sm text-subtext">Clients Served</p>
+                <div class="py-8 sm:py-0 pl-6 sm:pl-10 border-l sm:border-l border-white/10 border-b sm:border-b-0 reveal">
+                    <p class="stat-num font-serif text-3xl sm:text-5xl md:text-6xl font-medium" data-count="6" data-suffix="+">0</p>
+                    <p class="mt-3 text-xs sm:text-sm text-subtext">Clients Served</p>
                 </div>
                 <div class="pt-8 sm:pt-0 sm:pl-10 sm:border-l border-white/10 reveal">
-                    <p class="stat-num font-serif text-5xl sm:text-6xl font-medium" data-count="25" data-suffix="+">0
+                    <p class="stat-num font-serif text-3xl sm:text-5xl md:text-6xl font-medium" data-count="25" data-suffix="+">0
                     </p>
-                    <p class="mt-3 text-sm text-subtext">GitHub Repositories</p>
+                    <p class="mt-3 text-xs sm:text-sm text-subtext">GitHub Repositories</p>
                 </div>
 
                 <div class="pt-8 pb-8 sm:pb-0 sm:pt-10 border-t border-white/10 reveal">
-                    <p class="stat-num font-serif text-5xl sm:text-6xl font-medium" data-count="18" data-suffix="+">0
+                    <p class="stat-num font-serif text-3xl sm:text-5xl md:text-6xl font-medium" data-count="18" data-suffix="+">0
                     </p>
-                    <p class="mt-3 text-sm text-subtext">Technologies</p>
+                    <p class="mt-3 text-xs sm:text-sm text-subtext">Technologies</p>
                 </div>
-                <div class="py-8 sm:py-0 sm:pl-10 sm:border-l border-white/10 border-t sm:pt-10 reveal">
-                    <p class="stat-num font-serif text-5xl sm:text-6xl font-medium" data-count="3" data-suffix="+">0</p>
-                    <p class="mt-3 text-sm text-subtext">Years Learning</p>
+                <div class="py-8 sm:py-0 pl-6 sm:pl-10 border-l sm:border-l border-white/10 border-t sm:pt-10 reveal">
+                    <p class="stat-num font-serif text-3xl sm:text-5xl md:text-6xl font-medium" data-count="3" data-suffix="+">0</p>
+                    <p class="mt-3 text-xs sm:text-sm text-subtext">Years Learning</p>
                 </div>
                 <div class="pt-8 sm:pt-10 sm:pl-10 sm:border-l border-white/10 border-t reveal">
-                    <p class="stat-num font-serif text-5xl sm:text-6xl font-medium" data-count="6" data-suffix="+">0</p>
-                    <p class="mt-3 text-sm text-subtext">Freelance Websites</p>
+                    <p class="stat-num font-serif text-3xl sm:text-5xl md:text-6xl font-medium" data-count="6" data-suffix="+">0</p>
+                    <p class="mt-3 text-xs sm:text-sm text-subtext">Freelance Websites</p>
                 </div>
             </div>
         </div>
@@ -833,16 +866,16 @@
 
     <!-- ================= CONTACT ================= -->
     <section id="contact" class="section-pad relative">
-        <div class="mx-auto max-w-6xl px-0 md:px-8 grid lg:grid-cols-[0.85fr_1.15fr] gap-14">
+        <div class="mx-auto max-w-6xl px-4 sm:px-0 md:px-8 grid lg:grid-cols-[0.85fr_1.15fr] gap-10 lg:gap-14">
             <div class="reveal">
                 <p class="flex items-baseline gap-2.5">
                     <span class="font-serif italic text-xs text-subtext/40">07</span>
                     <span class="font-mono text-[11px] tracking-[0.2em] text-accent2 uppercase">Contact</span>
                 </p>
-                <h2 class="mt-4 font-serif text-4xl sm:text-5xl font-medium leading-tight">
+                <h2 class="mt-4 font-serif text-3xl sm:text-4xl md:text-5xl font-medium leading-tight">
                     Let's build<br /><em class="italic text-subtext">something.</em>
                 </h2>
-                <p class="mt-4 text-subtext leading-relaxed max-w-sm">
+                <p class="mt-4 text-subtext leading-relaxed max-w-sm text-sm sm:text-base">
                     Open to SDE roles, internships, and thoughtful freelance work. Send a message and
                     I'll reply within 24 hours.
                 </p>
@@ -856,11 +889,11 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                                     d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                             </svg></span>
-                        <span>
+                        <span class="min-w-0">
                             <span
                                 class="block text-[10px] font-mono tracking-widest text-subtext/60 uppercase">Email</span>
                             <span
-                                class="block font-medium group-hover:text-accent2 transition-colors">solankiwork003@gmail.com</span>
+                                class="block font-medium group-hover:text-accent2 transition-colors truncate">solankiwork003@gmail.com</span>
                         </span>
                     </a>
                     <a href="https://www.linkedin.com/in/abhishek-solanki-024253315/"
@@ -921,30 +954,30 @@
                 </a>
             </div>
 
-            <form id="contactForm" class="glass glow-border rounded-3xl p-3 reveal">
+            <form class="glass glow-border rounded-3xl p-3 reveal" onsubmit="return false;">
                 <div class="grid sm:grid-cols-2 gap-x-6 gap-y-4">
                     <div>
                         <label class="text-[11px] font-mono tracking-widest text-subtext/70 uppercase">Name</label>
-                        <input id="name" type="text" required
+                        <input type="text" required
                             class="mt-2 w-full bg-transparent border-0 border-b border-white/10 pb-3 text-sm text-text placeholder:text-subtext/50 focus:outline-none focus:ring-0 focus:border-b focus:border-accent2 shadow-none"
                             placeholder="Your name">
                     </div>
                     <div>
                         <label class="text-[11px] font-mono tracking-widest text-subtext/70 uppercase">Email</label>
-                        <input id="email" type="email" required
+                        <input type="email" required
                             class="mt-2 w-full bg-transparent border-0 border-b border-white/10 pb-3 text-sm text-text placeholder:text-subtext/50 focus:outline-none focus:ring-0 focus:border-b focus:border-accent2 shadow-none"
                             placeholder="you@company.com">
                     </div>
                 </div>
                 <div class="mt-4">
                     <label class="text-[11px] font-mono tracking-widest text-subtext/70 uppercase">Subject</label>
-                    <input id="subject" type="text"
+                    <input type="text"
                         class="mt-2 w-full bg-transparent border-0 border-b border-white/10 pb-3 text-sm text-text placeholder:text-subtext/50 focus:outline-none focus:ring-0 focus:border-b focus:border-accent2 shadow-none"
                         placeholder="Let's talk about...">
                 </div>
                 <div class="mt-6">
                     <label class="text-[11px] font-mono tracking-widest text-subtext/70 uppercase">Message</label>
-                    <textarea id="message" rows="5" required
+                    <textarea rows="5" required
                         class="mt-2 w-full bg-transparent border-0 border-b border-white/10 pb-3 text-sm text-text placeholder:text-subtext/50 focus:outline-none focus:ring-0 focus:border-b focus:border-accent2 shadow-none"
                         placeholder="Tell me about your project, role, or idea."></textarea>
                 </div>
@@ -953,7 +986,7 @@
                     <p class="text-xs text-subtext/70">
                         Or email me directly at <span class="text-text/90 font-medium">solankiwork003@gmail.com</span>
                     </p>
-                    <button id="sendBtn" type="submit"
+                    <button type="submit"
                         class="magnetic btn-primary shrink-0 inline-flex items-center gap-2 text-white font-semibold px-6 py-3 rounded-xl transition-shadow text-sm">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
@@ -971,10 +1004,10 @@
     <div class="cursor-ring"></div>
 
     <!-- ================= FOOTER ================= -->
-    <footer class="relative border-t border-white/5 py-10 px-6 md:px-8">
+    <footer class="relative border-t border-white/5 py-10 px-4 sm:px-6 md:px-8">
         <div class="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-6">
             <a href="#top" class="font-display font-semibold">Abhishek<span class="text-accent2">.</span></a>
-            <p class="text-xs text-subtext font-mono">© 2026 Abhishek Solanki. Built with intent.</p>
+            <p class="text-xs text-subtext font-mono text-center">© 2026 Abhishek Solanki. Built with intent.</p>
             <div class="flex items-center gap-4">
                 <a href="https://github.com/AbhishekSolanki003/"
                     class="magnetic w-9 h-9 rounded-lg glass flex items-center justify-center text-subtext hover:text-accent2 transition-colors"><svg
@@ -1003,6 +1036,51 @@
     <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
     <script>
         lucide.createIcons();
+    </script>
+
+    <!-- Mobile navigation toggle (self-contained, does not touch script.js) -->
+    <script>
+        (function () {
+            var toggle = document.getElementById('nav-toggle');
+            var nav = document.getElementById('mobile-nav');
+            if (!toggle || !nav) return;
+
+            function closeNav() {
+                nav.classList.remove('is-open');
+                toggle.setAttribute('aria-expanded', 'false');
+                nav.setAttribute('aria-hidden', 'true');
+                toggle.classList.remove('is-active');
+                document.body.classList.remove('nav-open');
+            }
+
+            function openNav() {
+                nav.classList.add('is-open');
+                toggle.setAttribute('aria-expanded', 'true');
+                nav.setAttribute('aria-hidden', 'false');
+                toggle.classList.add('is-active');
+                document.body.classList.add('nav-open');
+            }
+
+            toggle.addEventListener('click', function () {
+                if (nav.classList.contains('is-open')) {
+                    closeNav();
+                } else {
+                    openNav();
+                }
+            });
+
+            nav.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', closeNav);
+            });
+
+            window.addEventListener('resize', function () {
+                if (window.innerWidth >= 768) closeNav();
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') closeNav();
+            });
+        })();
     </script>
 
 </body>
