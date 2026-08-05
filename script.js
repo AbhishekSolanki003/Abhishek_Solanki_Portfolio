@@ -282,38 +282,50 @@ contactForm.addEventListener("submit", async (e) => {
     };
 
     try {
-
         const response = await fetch("/api/contact", {
-
             method: "POST",
-
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
             },
-
-            body: JSON.stringify(formData)
-
+            body: JSON.stringify(formData),
         });
 
         const data = await response.json();
 
         if (data.success) {
 
-            alert("Message sent successfully!");
+            showToast(true);
 
             contactForm.reset();
 
         } else {
 
-            alert(data.message);
+            showToast(false, data.message);
 
         }
 
+        sendBtn.disabled = false;
+        sendBtn.innerHTML = `
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+        d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+</svg>
+Send Message`;
+
     } catch (err) {
 
-        alert("Something went wrong.");
-
         console.error(err);
+
+        showToast(false, "Something went wrong. Please try again.");
+
+        sendBtn.disabled = false;
+
+        sendBtn.innerHTML = `
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+        d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+</svg>
+Send Message`;
 
     }
 
@@ -321,3 +333,37 @@ contactForm.addEventListener("submit", async (e) => {
     sendBtn.innerHTML = "Send Message";
 
 });
+
+
+function showToast(success = true, message = "") {
+
+    const toast = document.getElementById("toast");
+
+    if (success) {
+        toast.innerHTML = `
+            <div class="font-semibold">✅ Message Sent!</div>
+            <div class="text-sm text-gray-300 mt-1">
+                I'll get back to you within 24 hours.
+            </div>
+        `;
+        toast.classList.remove("border-#94A3B8");
+        toast.classList.add("border-#94A3B8");
+    } else {
+        toast.innerHTML = `
+            <div class="font-semibold">❌ Error</div>
+            <div class="text-sm text-gray-300 mt-1">
+                ${message}
+            </div>
+        `;
+        toast.classList.remove("border-#94A3B8");
+        toast.classList.add("border-#94A3B8");
+    }
+
+    toast.classList.remove("translate-x-[120%]", "opacity-0");
+    toast.classList.add("translate-x-0", "opacity-100");
+
+    setTimeout(() => {
+        toast.classList.remove("translate-x-0", "opacity-100");
+        toast.classList.add("translate-x-[120%]", "opacity-0");
+    }, 4000);
+}

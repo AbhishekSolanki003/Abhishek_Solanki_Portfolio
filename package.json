@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/AbhishekSolanki003/Portofolio#readme",
   "dependencies": {
+    "dotenv": "^17.4.2",
     "nodemailer": "^9.0.3"
   }
 }
